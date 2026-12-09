@@ -1,0 +1,19 @@
+node_modules
+.next
+.next-*
+out
+
+# secrets: API keys, passwords, app logins
+.env
+.env*.local
+
+# your private data: real emails, customer chats, saved logins
+data/
+
+# local tool settings
+.claude/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+.vercel
