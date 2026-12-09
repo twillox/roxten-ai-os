@@ -28,6 +28,12 @@ function load(): DB {
       const parsed = JSON.parse(fs.readFileSync(DB_FILE, "utf8")) as DB;
       if (parsed && parsed.version === DB_VERSION) return migrate({ ...emptyDB(), ...parsed });
     }
+    // A fresh server (e.g. a hosted demo) starts from the demo company in seed/demo.json.
+    const SEED = path.join(process.cwd(), "seed", "demo.json");
+    if (process.env.ROX_DEMO_SEED !== "off" && fs.existsSync(SEED)) {
+      const seeded = JSON.parse(fs.readFileSync(SEED, "utf8")) as DB;
+      if (seeded && seeded.version === DB_VERSION) return migrate({ ...emptyDB(), ...seeded });
+    }
   } catch (e) {
     console.error("[store] failed to read db, starting fresh", e);
   }

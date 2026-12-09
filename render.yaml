@@ -1,0 +1,23 @@
+# Render Blueprint: one always-on web service for ROXTEN AI-OS.
+# A fresh server starts with the demo company in seed/demo.json.
+services:
+  - type: web
+    name: roxten-ai-os
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npx next start -p $PORT
+    healthCheckPath: /api/state
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # Add your own values in the Render dashboard (never commit them):
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AI_PROVIDER
+        value: groq
