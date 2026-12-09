@@ -15,11 +15,11 @@
     "lucide-react": "^0.468.0",
     "mailparser": "^3.15.2",
     "mysql2": "^3.26.1",
-    "next": "15.1.6",
+    "next": "15.1.12",
     "nodemailer": "^6.9.16",
     "pg": "^8.23.1",
-    "react": "19.0.0",
-    "react-dom": "19.0.0"
+    "react": "19.0.9",
+    "react-dom": "19.0.9"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
